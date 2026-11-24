@@ -6,6 +6,9 @@ Each version, newest first. A version in RQ MOD's package is named in RQ MOD's o
 
 - The release zip carries cJSON's MIT notice (`licenses/cJSON/LICENSE`, from the top of Rance
   Browser's `src/core/cJSON.c`, which `rance_core` builds in); before, only CREDITS.md named cJSON.
+- Built with MSYS2's UCRT64 since 1.0.1, which did not say so: the exe uses Windows' Universal C
+  Runtime (`ucrtbase.dll`), which Windows 10 and 11 have (Windows 7 and 8.1 with Microsoft's update
+  for it).
 - Built on Rance Browser 1.4.1.
 
 ## 1.0.1 (2026-11-22)
