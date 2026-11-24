@@ -83,7 +83,7 @@ jobs:
       - name: Package
         run: |
           pkg=RQSceneEditor
-          mkdir -p $pkg/licenses/imgui $pkg/licenses/cimgui $pkg/licenses/lua $pkg/licenses/rance-browser
+          mkdir -p $pkg/licenses/imgui $pkg/licenses/cimgui $pkg/licenses/lua $pkg/licenses/cJSON $pkg/licenses/rance-browser
           cp build/rq-scene-editor.exe README.md CHANGELOG.md CREDITS.md COPYING $pkg/
           cp -r /ucrt64/share/licenses/. $pkg/licenses/
           # MSYS2 installs no license file for libvorbis and LAME, linked in through libsndfile.
@@ -93,6 +93,8 @@ jobs:
           cp subprojects/rance-browser/CREDITS.md subprojects/rance-browser/COPYING $pkg/licenses/rance-browser/
           # Lua's MIT notice is the comment at the end of lua.h.
           sed -n '/^\* Copyright (C) 1994/,/^\*\*\*\*/p' third_party/lua/lua.h > $pkg/licenses/lua/LICENSE
+          # cJSON's (built in through rance_core) is the comment at the top of its source.
+          sed -n '1,/\*\//p' subprojects/rance-browser/src/core/cJSON.c > $pkg/licenses/cJSON/LICENSE
           cd $pkg && zip -r -9 ../RQSceneEditor-${{ steps.version.outputs.version }}-windows.zip . && cd ..
           # The release's text: every CHANGELOG section since the last release, from the
           # repository's tags (a version never released on its own goes out with the next one).

@@ -2,6 +2,12 @@
 
 Each version, newest first. A version in RQ MOD's package is named in RQ MOD's own CHANGELOG.
 
+## 1.0.2 (not released)
+
+- The release zip carries cJSON's MIT notice (`licenses/cJSON/LICENSE`, from the top of Rance
+  Browser's `src/core/cJSON.c`, which `rance_core` builds in); before, only CREDITS.md named cJSON.
+- Built on Rance Browser 1.4.1.
+
 ## 1.0.1 (2026-11-22)
 
 The world map's tag on Rance Browser's Flash player.
